@@ -29,3 +29,16 @@ ASP.NET Core Web API ve Entity Framework Core ile geliştirilmiş bir **yapılac
 ## 📦 Örnek İstek (POST)
 ```json
 { "title": "Ekmek al", "isDone": false }
+
+## 🔒 API Anahtarı
+
+Bütün istekler `X-Api-Key` başlığını ister, yoksa 401 döner. Anahtar kodda tutulmaz, kendiniz belirlersiniz:
+
+```
+cd TodoAPI
+dotnet user-secrets set "ApiKey" "KENDI_ANAHTARINIZ"
+```
+
+Swagger'da sağ üstteki **Authorize** düğmesine aynı anahtarı yazın.
+
+> API anahtarı koruması, güvenlik kontrolünden sonra yapay zekâ (Claude) desteğiyle eklendi.
